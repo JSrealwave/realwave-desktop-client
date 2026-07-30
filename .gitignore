@@ -1,35 +1,361 @@
-# IDE and misc software files.
-*.xcworkspace
-.idea
-.vs
-.vscode
-*~*.TMP
-*.kdev4
-.DS_Store
-._.DS_Store
-*.swp
-*.orig
-*.rej
-*.autosave
-CMakeLists.txt.user
-CMakeSettings.json
-CMakeUserPresets.json
-.vim*
-.ccls*
-compile_commands.json
-.clangd
-.cache
-_ReSharper.Caches
-env
-venv
+# =============================================================================
+# Realwave Desktop Client / nx_open fork
+# Qt / C++ / CMake / Conan / Ninja
+# =============================================================================
 
-# Precompiled files.
-__pycache__
-*.pyc
-*.qmlc
-
-# Build folders in the repository root.
+# -----------------------------------------------------------------------------
+# Build directories (out-of-source and in-tree)
+# -----------------------------------------------------------------------------
 /build/
 /build-*/
 /*-build/
 /cmake-build-*/
+/out/
+/Debug/
+/Release/
+/RelWithDebInfo/
+/MinSizeRel/
+/_build/
+/build_*/
+**/build/
+!**/build_utils/
+!**/build_utils/**
+
+# CMake generated
+CMakeCache.txt
+CMakeFiles/
+CMakeScripts/
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+CTestTestfile.cmake
+_deps/
+CMakeSettings.json
+CMakeUserPresets.json
+CMakeLists.txt.user
+CMakeLists.txt.user.*
+*.cmake.user
+DartConfiguration.tcl
+
+# Ninja
+.ninja_deps
+.ninja_log
+rules.ninja
+build.ninja
+
+# Make / Autotools leftovers
+Makefile
+!**/Makefile
+*.make
+
+# -----------------------------------------------------------------------------
+# Conan
+# -----------------------------------------------------------------------------
+# Local caches and generated env scripts (do not commit)
+.conan/
+.conan2/
+**/conan_cache/
+conanbuildinfo.*
+conaninfo.txt
+conan.lock
+graph_info.json
+activate_run.*
+deactivate_run.*
+activate.*
+deactivate.*
+environment_*_run.*
+conanrun*
+conanbuild*
+conan_toolchain.cmake
+generators/
+**/conan_generate*/
+# Common Conan output dirs next to the repo
+/*-conan*/
+/conan_data/
+
+# -----------------------------------------------------------------------------
+# Binaries, objects, libraries
+# -----------------------------------------------------------------------------
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+*.out
+*.app
+*.exp
+*.pdb
+*.ilk
+*.idb
+*.pgc
+*.pgd
+*.map
+*.dwo
+*.su
+*.lo
+*.la
+*.lai
+*.mod
+*.smod
+*.i*86
+*.x86_64
+*.hex
+
+# Precompiled headers
+*.gch
+*.pch
+*.pchi
+
+# Debug symbols
+*.dSYM/
+*.su
+*.idb
+*.pdb
+
+# Qt build artifacts
+*.qmlc
+*.jsc
+moc_*.cpp
+moc_*.h
+qrc_*.cpp
+ui_*.h
+*_resource.rc
+*.qm
+!**/translations/**/*.qm
+# Note: keep source .ui / .qrc; ignore generated moc/ui wrappers if present in tree
+*.moc
+
+# Qt Creator
+*.pro.user
+*.pro.user.*
+*.qbs.user
+*.qbs.user.*
+*.autosave
+*.qmlproject.user
+*.qmlproject.user.*
+
+# -----------------------------------------------------------------------------
+# IDE / editors
+# -----------------------------------------------------------------------------
+# Visual Studio / VS Code
+.vs/
+.vscode/
+*.user
+*.userosscache
+*.suo
+*.sln.docstates
+*.VC.db
+*.VC.VC.opendb
+*.VC.db-shm
+*.VC.db-wal
+ipch/
+*.aps
+*.ncb
+*.opensdf
+*.sdf
+*.cachefile
+*.VCOpsTemp
+
+# CLion / JetBrains
+.idea/
+*.iml
+cmake-build-*/
+*.ipr
+*.iws
+
+# Qt Creator (additional)
+*.creator.user
+*.creator.user.*
+*.cflags
+*.cxxflags
+*.config
+*.creator
+*.files
+*.includes
+
+# Xcode
+*.xcodeproj/
+*.xcworkspace/
+!default.xcworkspace
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+DerivedData/
+*.moved-aside
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
+
+# Vim / Emacs / misc editors
+*.swp
+*.swo
+*~
+.*.sw*
+.vim*
+.emacs.desktop
+.emacs.desktop.lock
+\#*\#
+.\#*
+*.orig
+*.rej
+*.bak
+*.tmp
+*~*.TMP
+*.kdev4
+.kdev4/
+.ccls*
+.clangd/
+.cache/
+_ReSharper.Caches/
+*.sublime-project
+*.sublime-workspace
+
+# -----------------------------------------------------------------------------
+# OS junk
+# -----------------------------------------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+ehthumbs_vista.db
+Thumbs.db
+Thumbs.db:encryptable
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+.DocumentRevisions-V100
+.fseventsd
+.TemporaryItems
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# -----------------------------------------------------------------------------
+# Python (build scripts, Conan helpers, packaging)
+# -----------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg
+*.egg-info/
+.eggs/
+dist/
+.Python
+env/
+venv/
+.venv/
+ENV/
+.env/
+*.manifest
+pip-log.txt
+pip-delete-this-directory.txt
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.tox/
+.coverage
+.coverage.*
+htmlcov/
+.hypothesis/
+
+# -----------------------------------------------------------------------------
+# Packaging / distribution outputs
+# -----------------------------------------------------------------------------
+/distrib/
+**/distrib/
+*.dmg
+*.deb
+*.rpm
+*.msi
+*.msix
+*.appx
+*.appxbundle
+*.apk
+*.aab
+*.ipa
+*.zip
+!**/external_resources/**/*.zip
+
+# Crash dumps / logs
+*.dmp
+*.stackdump
+crashpad_handler*
+*.log
+logs/
+*.tlog
+
+# -----------------------------------------------------------------------------
+# Local secrets / machine-specific config (never commit)
+# -----------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.p12
+*.pfx
+*.pem
+!**/static-resources/**/*.pem
+!**/trusted_certificates/**/*.pem
+!**/update_verification_keys/**/*.pem
+secrets/
+**/signtool/config/config.local.yaml
+local.properties
+*.keystore
+
+# Customization packages downloaded locally (large; not source)
+/customization/
+**/artifacts/customization/
+*.customization.zip
+
+# -----------------------------------------------------------------------------
+# Test / coverage / sanitizer
+# -----------------------------------------------------------------------------
+Testing/
+coverage/
+*.gcno
+*.gcda
+*.gcov
+default.profraw
+default.profdata
+asan_*.log
+tsan_*.log
+ubsan_*.log
+
+# -----------------------------------------------------------------------------
+# Node (if web tooling / stub integrations are built locally)
+# -----------------------------------------------------------------------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-store/
+
+# -----------------------------------------------------------------------------
+# Misc
+# -----------------------------------------------------------------------------
+*.orig.*
+tags
+TAGS
+cscope.out
+cscope.in.out
+cscope.po.out
+GPATH
+GRTAGS
+GTAGS
+.tags
+.tags_sorted_by_file
